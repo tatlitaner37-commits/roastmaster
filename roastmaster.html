@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoastMaster - Strategic Business Model & Menu</title>
+    <style>
+        :root {
+            --primary: #4a2c11;
+            --secondary: #b07d62;
+            --light: #f9f6f0;
+            --dark: #2b1a08;
+            --accent: #d4a373;
+            --border: #e6dfd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            background-attachment: scroll;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Project Team Section */
+        .team-section {
+            background: white;
+            border-top: 4px solid var(--primary);
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .team-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            font-weight: 700;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+        }
+
+        .team-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            font-size: 1rem;
+        }
+
+        .member-name {
+            font-weight: 600;
+            color: var(--dark);
+            display: block;
+        }
+
+        .member-id {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        /* Showcase Images */
+        .showcase-container {
+            margin: 30px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            background: white;
+            padding: 10px;
+        }
+
+        .showcase-img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            text-align: center;
+            font-style: italic;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Page Separator for PDF layout look */
+        .page-break {
+            margin: 60px 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--secondary), transparent);
+            position: relative;
+        }
+        
+        .page-break::after {
+            content: "☕";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--light);
+            padding: 0 15px;
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .strategic-fit {
+            background-color: white;
+            border-left: 5px solid var(--accent);
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .strategic-fit h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3 span {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Menu Styles */
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .menu-table th, .menu-table td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        .menu-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .menu-table tr:nth-child(even) {
+            background-color: var(--light);
+        }
+
+        .menu-table tr:hover {
+            background-color: #f1eae1;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Info Blocks */
+        .info-block {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .info-block h4 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .strong-text {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Page 4 - Styled Image Containers */
+        .page4-img-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--border);
+            border: 1px solid var(--border);
+            margin-top: 15px;
+        }
+
+        .page4-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .page4-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RoastMaster Coffee Co.</h1>
+        <p>Strategic Implementation and Business Model Analysis</p>
+    </header>
+
+    <div class="container">
+
+        <!-- ================= PROJECT TEAM PANEL ================= -->
+        <div class="team-section">
+            <div class="team-title">Prepared By / Project Team</div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <span class="member-name">Taner TATLI</span>
+                    <span class="member-id">ID: 21030211060</span>
+                </div>
+                <div class="team-member">
+                    <span class="member-name">Sena Nur GÜNER</span>
+                    <span class="member-id">ID: 21030211035</span>
+                </div>
+                <div class="team-member">
+                    <span class="member-name">Muhammed Musab ŞENTÜRK</span>
+                    <span class="member-id">ID: 21030211033</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 1: STRATEGIC FOUNDATION ================= -->
+        <h2 class="section-title">Page 1: Strategic Foundation</h2>
+        
+        <section class="strategic-fit">
+            <h2>My Strategic Fit</h2>
+            <ul>
+                <li><span class="strong-text">How do I ensure fit among all five components?</span> All processes, from specialty coffee bean sourcing to digital marketing, operate in alignment with our "Premium Coffee Experience" vision. Location selection is fully synchronized with timing, and pricing is precisely aligned with our target audience.</li>
+                <li><span class="strong-text">How do I ensure fit with my overall business context?</span> We ensure external alignment with market dynamics by adapting to the changing habits of third-generation coffee consumption and the "experience-oriented" spending trends of Gen Z.</li>
+            </ul>
+        </section>
+
+        <main class="grid">
+            <div class="card">
+                <div>
+                    <h3><span>1</span> My Target Market</h3>
+                    <ul>
+                        <li><span class="strong-text">Which product & service:</span> Specialty single-origin coffee beans, handcrafted espresso-based beverages, and a home-brewing equipment subscription service.</li>
+                        <li><span class="strong-text">Which geography:</span> Initially, high-density corporate plaza areas and university zones in major metropolitan centers.</li>
+                        <li><span class="strong-text">Which customer segment:</span> Students and white-collar professionals aged 18-35 who are interested in coffee culture and looking for a premium experience.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3><span>2</span> My Competitive Position</h3>
+                    <ul>
+                        <li><span class="strong-text">Which value-price ratio:</span> "High Quality - Premium Price" balance. More expensive than mass-market coffee chains, but justified by the premium bean quality and personalized brewing profiles we offer.</li>
+                        <li><span class="strong-text">Where am I located among competitors:</span> Positioned away from the standardization of corporate chains (such as Starbucks) while differentiating from local boutique coffee shops through corporate service quality and a robust supply chain.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Dynamic Store Interior Image Showcase -->
+        <div class="showcase-container">
+            <img class="showcase-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200&auto=format&fit=crop" alt="RoastMaster Coffee Co. Hub & Third Generation Customer Experience">
+            <div class="image-caption">Figure 1: High-density flagship store concept optimizing the third-generation coffee "experience-oriented" workspace environment.</div>
+        </div>
+
+        <!-- PAGE BREAK -->
+        <hr class="page-break">
+
+        <!-- ================= PAGE 2: OPERATIONAL VALUE & FINANCE ================= -->
+        <h2 class="section-title">Page 2: Operations & Financial Structure</h2>
+
+        <main class="grid" style="margin-bottom: 40px;">
+            <div class="card">
+                <div>
+                    <h3><span>3</span> My Value-Creation Model</h3>
+                    <ul>
+                        <li><span class="strong-text">What do we develop internally (Competence):</span> In-house expertise in roasting beans to their optimum profile and advanced brewing training for our baristas.</li>
+                        <li><span class="strong-text">What do I outsource / partnership:</span> Direct Trade partnerships for bean sourcing and collaborations with local logistics firms for delivery operations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3><span>4</span> My Fin. Returns</h3>
+                    <ul>
+                        <li><span class="strong-text">How do I get revenue:</span> In-store hot/cold beverage sales, packaged whole-bean coffee retail, and a monthly "Delivered to Your Door" coffee subscription model.</li>
+                        <li><span class="strong-text">What are my cost advantages/disadvantages:</span> 
+                            <br>• <strong>Advantage:</strong> Lowering intermediary costs by sourcing coffee beans directly from farmers.
+                            <br>• <strong>Disadvantage:</strong> High logistics costs in the specialty coffee industry and sensitivity to foreign exchange rate fluctuations.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3><span>5</span> My Timing Approach</h3>
+                    <ul>
+                        <li><span class="strong-text">Which action short-term:</span> Launching the flagship store within the first 6 months and building brand awareness through local social media influencers.</li>
+                        <li><span class="strong-text">Which action long-term:</span> Launching a customer loyalty program via a mobile app starting from the second year and expanding packaged bean sales nationwide through e-commerce infrastructure.</li>
+                        <li><span class="strong-text">Which must I obey:</span> Food safety regulations, Fair Trade standards, and customs compliance in coffee importation.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Direct Trade Packaged Subscription Box Showcase -->
+        <div class="showcase-container">
+            <img class="showcase-img" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop" alt="RoastMaster Premium Subscription Experience Box">
+            <div class="image-caption">Figure 2: Premium "RoastPass" subscription & retail box layout mapping directly into the dynamic Economic Logic and omnichannel approach.</div>
+        </div>
+
+        <div class="info-block">
+            <h4>Value Chain Focus: "Direct Trade" Supply Chain</h4>
+            <p>Unlike traditional coffee shops that buy through multiple brokers, RoastMaster establishes direct relationships with farmers in Ethiopia, Colombia, and Guatemala. This justification directly addresses our <strong>Competitive Position</strong> by ensuring that the 15-20% margin usually taken by brokers is reinvested into strict quality control and barista training.</p>
+        </div>
+
+        <!-- PAGE BREAK -->
+        <hr class="page-break">
+
+        <!-- ================= PAGE 3: PRODUCTS & PRICING STRATEGY ================= -->
+        <h2 class="section-title">Page 3: Product Offerings & Pricing Strategy</h2>
+        
+        <p style="margin-bottom: 20px; text-align: center; font-style: italic;">The following matrix represents our premium pricing position relative to target customer segments (Students vs. Corporate Professionals).</p>
+
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th>Product / Service Category</th>
+                    <th>Description</th>
+                    <th>Target Audience Fit</th>
+                    <th>Est. Price (TRY)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="strong-text">Single-Origin V60 Brew</span></td>
+                    <td>Lightly roasted Ethiopia Yirgacheffe or Colombia Supremo beans.</td>
+                    <td>Coffee Enthusiasts & Students.</td>
+                    <td class="price-tag">95 TL</td>
+                </tr>
+                <tr>
+                    <td><span class="strong-text">Signature Flat White</span></td>
+                    <td>Double shot espresso with micro-foamed milk, optimized extraction.</td>
+                    <td>White-Collar Professionals.</td>
+                    <td class="price-tag">85 TL</td>
+                </tr>
+                <tr>
+                    <td><span class="strong-text">Cold Brew Blend (12h Extraction)</span></td>
+                    <td>Slow extracted, smooth, low acidity profile for hot summer days.</td>
+                    <td>Gen-Z & Corporate Plaza.</td>
+                    <td class="price-tag">100 TL</td>
+                </tr>
+                <tr>
+                    <td><span class="strong-text">Retail Whole-Beans (250g)</span></td>
+                    <td>Freshly roasted in-house, packaged with degas valve.</td>
+                    <td>Home-Brewers.</td>
+                    <td class="price-tag">320 TL</td>
+                </tr>
+                <tr>
+                    <td><span class="strong-text">Monthly "RoastPass" Subscription</span></td>
+                    <td>2 bags of selected beans + exclusive access to monthly online workshops.</td>
+                    <td>Premium Segment.</td>
+                    <td class="price-tag">650 TL / mo</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid" style="margin-bottom: 40px;">
+            <div class="info-block" style="margin-bottom: 0;">
+                <h4>Pricing Strategy Justification</h4>
+                <p>Our pricing strategy targets the <strong>"High Quality - Premium Price"</strong> sweet spot. It sits roughly 20% higher than standard commercial chains to signal exclusivity and premium quality, yet remains accessible to our core student demographics through targeted ecosystem discounts on our upcoming mobile application.</p>
+            </div>
+            <div class="info-block" style="margin-bottom: 0;">
+                <h4>Revenue Diversification Risk Mitigation</h4>
+                <p>By blending physical store sales with a digital subscription model, we insulate the business model from seasonal traffic drops (such as university summer breaks), ensuring a stable baseline cash flow to manage volatile import customs duties.</p>
+            </div>
+        </div>
+
+        <!-- PAGE BREAK -->
+        <hr class="page-break">
+
+        <!-- ================= PAGE 4: ATMOSPHERE & BRAND IDENTITY ================= -->
+        <h2 class="section-title">Page 4: Atmosphere & Brand Identity</h2>
+
+        <main class="grid" style="margin-bottom: 45px;">
+            
+            <!-- CARD 1: STORE FRONT/FACADE (Based on page_4_image_1.jpeg) -->
+            <div class="card">
+                <div>
+                    <h3><span>A1</span> Ankara Flagship Facade</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.95rem; color: #555;">
+                        <span class="strong-text">Modern Exterior Architecture:</span> Located in the heart of Ankara, our flagship store features wide glass windows, a sleek black storefront band, vertical wooden panels, sidewalk tables, and an inviting signboard.
+                    </p>
+                    <div class="page4-img-container">
+                        <img class="page4-img" 
+                             src="page_4_image_1.jpeg" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop';" 
+                             alt="[Roast Master Ankara Facade]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: COZY BAR INTERIOR (Based on page_4_image_2.jpeg.jpeg) -->
+            <div class="card">
+                <div>
+                    <h3><span>A2</span> Cozy Interior & Bar</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.95rem; color: #555;">
+                        <span class="strong-text">Barista Bar:</span> Our work-oriented concept features a marble counter, a high-quality Italian espresso machine, and rich library shelves in the background.
+                    </p>
+                    <div class="page4-img-container">
+                        <img class="page4-img" 
+                             src="page_4_image_2.jpeg.jpeg" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200&auto=format&fit=crop';" 
+                             alt="[Roast Master Cozy Interior]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: LUXURY COFFEE SELECTION BOX (Based on page_4_image_3.jpeg.jpeg) -->
+            <div class="card">
+                <div>
+                    <h3><span>P1</span> Premium Gift Box</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.95rem; color: #555;">
+                        <span class="strong-text">RoastPass Set:</span> An elegant gold-embossed matte navy hard-paper box, custom copper and yellow gold-plated valved packaging, and a gourmet tasting guide.
+                    </p>
+                    <div class="page4-img-container">
+                        <img class="page4-img" 
+                             src="page_4_image_3.jpeg.jpeg" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop';" 
+                             alt="[Roast Master Gift Box]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: BOOK EXCHANGE SHELF (Based on page_4_image_4.jpeg.jpeg) -->
+            <div class="card">
+                <div>
+                    <h3><span>P2</span> Book Exchange Corner</h3>
+                    <p style="margin-bottom: 15px; font-size: 0.95rem; color: #555;">
+                        <span class="strong-text">Shared Library:</span> Our "Book Exchange" shelf represents the intellectual dimension and warm community feeling of third-generation coffee shop culture.
+                    </p>
+                    <div class="page4-img-container">
+                        <img class="page4-img" 
+                             src="page_4_image_4.jpeg.jpeg" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop';" 
+                             alt="[Roast Master Book Corner]">
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <div class="info-block">
+            <h4>Holistic Atmosphere and Product Strategy Evaluation</h4>
+            <p>
+                The cozy and premium atmosphere offered by our flagship store in the center of Ankara aims not only to sell coffee but to integrate into our customers' lifestyles. 
+                The freshly roasted third-generation coffees we offer with our premium Colombia and Ethiopia coffee packages embody our Direct Trade supply chain, supporting our competitive positioning.
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 RoastMaster Coffee Co. - Strategic Management Assignment</p>
+    </footer>
+
+</body>
+</html>
